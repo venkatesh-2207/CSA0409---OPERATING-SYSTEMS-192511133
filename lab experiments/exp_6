@@ -1,0 +1,16 @@
+#include <stdio.h>
+#include <sys/stat.h>
+
+int main() {
+    FILE *fp;
+
+    fp = fopen("test.txt", "w");
+    fprintf(fp, "Hello Linux");
+    fclose(fp);
+
+    chmod("test.txt", 0644);
+
+    printf("File permissions changed successfully");
+
+    return 0;
+}
