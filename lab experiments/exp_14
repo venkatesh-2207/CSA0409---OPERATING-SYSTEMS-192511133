@@ -1,0 +1,32 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    FILE *fp;
+    char line[100];
+    int count = 0;
+
+    fp = fopen("log.txt", "w");
+
+    fprintf(fp, "System Started\n");
+    fprintf(fp, "ERROR: File missing\n");
+    fprintf(fp, "System Running\n");
+    fprintf(fp, "ERROR: Access denied\n");
+
+    fclose(fp);
+
+    fp = fopen("log.txt", "r");
+
+    while (fgets(line, sizeof(line), fp)) {
+        if (strstr(line, "ERROR")) {
+            printf("%s", line);
+            count++;
+        }
+    }
+
+    printf("Total Errors: %d\n", count);
+
+    fclose(fp);
+
+    return 0;
+}
