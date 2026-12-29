@@ -1,0 +1,26 @@
+#include <stdio.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+int main() {
+    FILE *fp;
+    char ch;
+
+    mkdir("lab", 0777);
+
+    fp = fopen("lab/test.txt", "w");
+    fprintf(fp, "Operating Systems");
+    fclose(fp);
+
+    fp = fopen("lab/test.txt", "r");
+
+    while ((ch = fgetc(fp)) != EOF)
+        putchar(ch);
+
+    fclose(fp);
+
+    remove("lab/test.txt");
+    rmdir("lab");
+
+    return 0;
+}
