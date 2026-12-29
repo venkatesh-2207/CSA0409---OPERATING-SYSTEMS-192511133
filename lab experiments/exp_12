@@ -1,0 +1,23 @@
+#include <stdio.h>
+#include <unistd.h>
+#include <pwd.h>
+#include <grp.h>
+
+int main() {
+    struct passwd *p;
+    struct group *g;
+
+    p = getpwuid(getuid());
+    g = getgrgid(getgid());
+
+    printf("User ID: %d\n", getuid());
+    printf("Group ID: %d\n", getgid());
+
+    if (p != NULL)
+        printf("Username: %s\n", p->pw_name);
+
+    if (g != NULL)
+        printf("Group Name: %s\n", g->gr_name);
+
+    return 0;
+}
