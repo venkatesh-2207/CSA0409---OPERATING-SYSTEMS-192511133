@@ -1,0 +1,19 @@
+#include <stdio.h>
+
+int main() {
+    FILE *fp;
+    char text[100];
+
+    fp = fopen("input.txt", "w");
+    fprintf(fp, "Operating Systems");
+    fclose(fp);
+
+    fp = fopen("input.txt", "r");
+    fgets(text, sizeof(text), fp);
+
+    printf("File Content: %s\n", text);
+
+    fclose(fp);
+
+    return 0;
+}
