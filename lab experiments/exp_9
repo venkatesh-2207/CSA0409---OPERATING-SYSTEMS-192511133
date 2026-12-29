@@ -1,0 +1,21 @@
+#include <stdio.h>
+
+int main() {
+    FILE *fp;
+    char line[200];
+
+    fp = fopen("/proc/stat", "r");
+
+    if (fp == NULL) {
+        printf("Cannot open CPU information");
+        return 1;
+    }
+
+    fgets(line, sizeof(line), fp);
+
+    printf("CPU Information:\n");
+    printf("%s", line);
+
+    fclose(fp);
+    return 0;
+}
