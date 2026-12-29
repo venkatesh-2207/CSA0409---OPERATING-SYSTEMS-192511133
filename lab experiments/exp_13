@@ -1,0 +1,21 @@
+#include <stdio.h>
+#include <sys/stat.h>
+
+int main() {
+    struct stat info;
+    FILE *fp;
+
+    fp = fopen("sample.txt", "w");
+    fprintf(fp, "Hello Linux");
+    fclose(fp);
+
+    stat("sample.txt", &info);
+
+    printf("File Size: %ld bytes\n", (long)info.st_size);
+
+    chmod("sample.txt", 0644);
+
+    printf("Permission changed successfully");
+
+    return 0;
+}
