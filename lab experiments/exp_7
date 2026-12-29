@@ -1,0 +1,24 @@
+#include <stdio.h>
+#include <fcntl.h>
+#include <unistd.h>
+
+int main() {
+    int fd, n;
+    char buffer[100];
+
+    fd = open("data.txt", O_CREAT | O_RDWR, 0644);
+
+    write(fd, "Hello World", 11);
+
+    lseek(fd, 0, SEEK_SET);
+
+    n = read(fd, buffer, 11);
+    buffer[n] = '\0';
+
+    printf("File Content: %s\n", buffer);
+
+    close(fd);
+    unlink("data.txt");
+
+    return 0;
+}
