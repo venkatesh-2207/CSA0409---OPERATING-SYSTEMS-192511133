@@ -1,0 +1,17 @@
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/utsname.h>
+
+int main() {
+    struct utsname s;
+
+    uname(&s);
+
+    printf("System: %s\n", s.sysname);
+    printf("Node Name: %s\n", s.nodename);
+    printf("Release: %s\n", s.release);
+    printf("Machine: %s\n", s.machine);
+    printf("Process ID: %d\n", getpid());
+
+    return 0;
+}
