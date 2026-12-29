@@ -1,0 +1,41 @@
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/utsname.h>
+
+int main() {
+    int ch;
+    struct utsname s;
+
+    while (1) {
+        printf("\n1. Display System Information");
+        printf("\n2. Display Process ID");
+        printf("\n3. Display User ID");
+        printf("\n4. Exit");
+
+        printf("\nEnter choice: ");
+        scanf("%d", &ch);
+
+        switch (ch) {
+            case 1:
+                uname(&s);
+                printf("System: %s\n", s.sysname);
+                printf("Machine: %s\n", s.machine);
+                break;
+
+            case 2:
+                printf("Process ID: %d\n", getpid());
+                break;
+
+            case 3:
+                printf("User ID: %d\n", getuid());
+                break;
+
+            case 4:
+                printf("Exiting...\n");
+                return 0;
+
+            default:
+                printf("Invalid choice\n");
+        }
+    }
+}
